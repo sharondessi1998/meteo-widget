@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import WeatherIcon from "./WeatherIcon";
+import WeatherCurrentDay from "./WeatherCurrentDay";
 
 type WeatherDataType = {
-    resolvedAddress: String;
+    resolvedAddress: string;
     currentConditions: WeatherDataCurrentConditions;
 }
 
@@ -34,13 +35,11 @@ export default function WidgetWeather({location}: Props) {
     }
 
     return <div className="rettangolo-smussato">
-        <div className="primo-blocco">
-            <div className="temperatura">{weatherData.currentConditions.temp}°</div>
-            <div className="luogo">{weatherData.resolvedAddress}</div>
-        </div>
-        <div className="secondo-blocco">
-            <WeatherIcon iconName={weatherData.currentConditions.icon}></WeatherIcon>
-        </div>
+
+        <WeatherCurrentDay temperature={weatherData.currentConditions.temp}
+         icon={weatherData.currentConditions.icon}
+         address={weatherData.resolvedAddress}></WeatherCurrentDay>
+         
       
     </div>
 }
