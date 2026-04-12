@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+# Widget Meteo ⛅
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Un widget meteo costruito con **React** e **TypeScript** che mostra le condizioni climatiche per una località specificata.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tecnologie utilizzate
 
-## React Compiler
+- [React](https://react.dev/) — libreria UI con componenti e hooks
+- [TypeScript](https://www.typescriptlang.org/) — tipizzazione statica
+- [Vite](https://vitejs.dev/) — bundler e dev server
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Struttura del progetto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/
+│   └── WidgetWeather.tsx   # Componente principale del widget meteo
+├── App.tsx                 # Componente root, monta il widget
+├── App.css                 # Stili globali e animazioni
+├── index.css               # Stili del widget (card, temperatura, icona)
+└── main.tsx                # Entry point, rendering React
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Installazione e avvio
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# Installa le dipendenze
+npm install
+
+# Avvia il server di sviluppo
+npm run dev
+
+# Build per produzione
+npm run build
 ```
+
+---
+
+## Utilizzo del componente
+
+Il componente `WidgetWeather` accetta una prop `location` con il nome della località:
+
+```tsx
+<WidgetWeather location="Porto Pino, Sardegna" />
+```
+
+---
+
+## Stili principali
+
+Il widget è una card con angoli smussati (`border-radius: 30px`) divisa in due blocchi:
+
+- **Blocco sinistro** — temperatura e nome del luogo
+- **Blocco destro** — icona meteo posizionata in modo assoluto
+
+| Classe CSS | Descrizione |
+|---|---|
+| `.rettangolo-smussato` | card principale con ombra e bordi arrotondati |
+| `.temperatura` | testo grande (60px) per la temperatura |
+| `.luogo` | nome della località in grigio |
+| `.primo-blocco` | contenitore del testo a sinistra |
+| `.secondo-blocco` | contenitore dell'icona a destra (position absolute) |
+| `.icona` | immagine meteo 150x150px |
